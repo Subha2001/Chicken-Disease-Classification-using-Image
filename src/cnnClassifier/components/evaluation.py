@@ -11,24 +11,28 @@ class Evaluation:
     def __init__(self, config: EvaluationConfig):
         self.config = config
 
-    
+    # Create validation data generator
     def _valid_generator(self):
 
+        # Create data generators
         datagenerator_kwargs = dict(
             rescale = 1./255,
             validation_split=0.30
         )
 
+        # Create data flows
         dataflow_kwargs = dict(
             target_size=self.config.params_image_size[:-1],
             batch_size=self.config.params_batch_size,
             interpolation="bilinear"
         )
 
+        # Validation data generator
         valid_datagenerator = tf.keras.preprocessing.image.ImageDataGenerator(
             **datagenerator_kwargs
         )
 
+        # Validation data flow
         self.valid_generator = valid_datagenerator.flow_from_directory(
             directory=self.config.training_data,
             subset="validation",
@@ -36,24 +40,24 @@ class Evaluation:
             **dataflow_kwargs
         )
 
-    
+    # Load model
     @staticmethod
     def load_model(path: Path) -> tf.keras.Model:
         return tf.keras.models.load_model(path)
     
-
+    # Evaluate the model
     def evaluation(self):
         self.model = self.load_model(self.config.path_of_model)
         self._valid_generator()
         self.score = self.model.evaluate(self.valid_generator)
 
-    
+    # Save evaluation score
     def save_score(self):
         scores = {"loss": self.score[0], "accuracy": self.score[1]}
         save_json(path=Path("scores.json"), data=scores)
 
     
-
+    # Log into MLflow
     def log_into_mlflow(self):
         mlflow.set_registry_uri(self.config.mlflow_uri)
         tracking_url_type_store = urlparse(mlflow.get_tracking_uri()).scheme

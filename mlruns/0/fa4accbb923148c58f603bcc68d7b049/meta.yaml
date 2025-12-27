@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/sdas/Predictive_Modeling_Practice/Chicken-Disease-Classification-using-Image/mlruns/0/fa4accbb923148c58f603bcc68d7b049/artifacts
+end_time: 1766848439580
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: fa4accbb923148c58f603bcc68d7b049
+run_name: adorable-grub-608
+run_uuid: fa4accbb923148c58f603bcc68d7b049
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766848426730
+status: 3
+tags: []
+user_id: sdas

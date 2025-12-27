@@ -10,8 +10,8 @@ class DataIngestionTrainingPipeline:
         pass
 
     def main(self):
-        config = ConfigurationManager()
-        data_ingestion_config = config.get_data_ingestion_config()
-        data_ingestion = DataIngestion(config=data_ingestion_config)
-        data_ingestion.download_file()
-        data_ingestion.extract_zip_file()
+        config = ConfigurationManager() # Create configuration manager from config file(configuration.py)
+        data_ingestion_config = config.get_data_ingestion_config() # Get data ingestion configuration
+        data_ingestion = DataIngestion(config=data_ingestion_config) # Create data ingestion component
+        data_ingestion.download_file() # Download the file from source URL
+        data_ingestion.extract_zip_file() # Extract the downloaded zip file

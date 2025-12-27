@@ -19,12 +19,13 @@ class ConfigurationManager:
         create_directories([self.config.artifacts_root])
 
 
-    
+    # Data Ingestion Configuration
     def get_data_ingestion_config(self) -> DataIngestionConfig:
         config = self.config.data_ingestion
 
         create_directories([config.root_dir])
-
+        
+        # Prepare Data Ingestion Config
         data_ingestion_config = DataIngestionConfig(
             root_dir=config.root_dir,
             source_URL=config.source_URL,
@@ -35,12 +36,13 @@ class ConfigurationManager:
         return data_ingestion_config
     
     
-
+    # Prepare Base Model Configuration (Transfer Learning)
     def get_prepare_base_model_config(self) -> PrepareBaseModelConfig:
         config = self.config.prepare_base_model
         
         create_directories([config.root_dir])
 
+        # Prepare Base Model Config
         prepare_base_model_config = PrepareBaseModelConfig(
             root_dir=Path(config.root_dir),
             base_model_path=Path(config.base_model_path),
@@ -55,16 +57,18 @@ class ConfigurationManager:
         return prepare_base_model_config
     
     
-
+    # Training Configuration
     def get_training_config(self) -> TrainingConfig:
         training = self.config.training
         prepare_base_model = self.config.prepare_base_model
         params = self.params
         training_data = os.path.join(self.config.data_ingestion.unzip_dir, "Chicken-fecal-images")
+        
         create_directories([
             Path(training.root_dir)
         ])
 
+        # Prepare Training Config
         training_config = TrainingConfig(
             root_dir=Path(training.root_dir),
             trained_model_path=Path(training.trained_model_path),
@@ -79,8 +83,10 @@ class ConfigurationManager:
         return training_config
     
 
-
+    # Evaluation Configuration
     def get_evaluation_config(self) -> EvaluationConfig:
+        
+        # Prepare Evaluation Config
         eval_config = EvaluationConfig(
             path_of_model="artifacts/training/model.h5",
             training_data="artifacts/data_ingestion/Chicken-fecal-images",
@@ -90,5 +96,3 @@ class ConfigurationManager:
             params_batch_size=self.params.BATCH_SIZE
         )
         return eval_config
-
-      

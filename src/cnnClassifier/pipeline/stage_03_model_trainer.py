@@ -14,10 +14,10 @@ class ModelTrainingPipeline:
         pass
 
     def main(self):
-        config = ConfigurationManager()
-        training_config = config.get_training_config()
-        training = Training(config=training_config)
-        training.get_base_model()
-        training.train_valid_generator()
-        training.train()
+        config = ConfigurationManager() # Create configuration manager from config file(configuration.py)
+        training_config = config.get_training_config() # Get training configuration
+        training = Training(config=training_config) # Create training component
+        training.get_base_model() # Get the base model
+        training.train_valid_generator() # Create train and valid data generators
+        training.train() # Train the model
 

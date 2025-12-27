@@ -10,9 +10,9 @@ class PrepareBaseModelTrainingPipeline:
         pass
 
     def main(self):
-        config = ConfigurationManager()
-        prepare_base_model_config = config.get_prepare_base_model_config()
-        prepare_base_model = PrepareBaseModel(config=prepare_base_model_config)
-        prepare_base_model.get_base_model()
-        prepare_base_model.update_base_model()
+        config = ConfigurationManager() # Create configuration manager from config file(configuration.py)
+        prepare_base_model_config = config.get_prepare_base_model_config() # Get prepare base model configuration
+        prepare_base_model = PrepareBaseModel(config=prepare_base_model_config) # Create prepare base model component
+        prepare_base_model.get_base_model() # Get the base model
+        prepare_base_model.update_base_model() # Update the base model
 

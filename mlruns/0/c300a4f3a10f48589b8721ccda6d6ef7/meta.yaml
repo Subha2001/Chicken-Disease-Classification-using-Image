@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/sdas/Predictive_Modeling_Practice/Chicken-Disease-Classification-using-Image/mlruns/0/c300a4f3a10f48589b8721ccda6d6ef7/artifacts
+end_time: 1766848033856
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: c300a4f3a10f48589b8721ccda6d6ef7
+run_name: sedate-stoat-839
+run_uuid: c300a4f3a10f48589b8721ccda6d6ef7
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766848019038
+status: 4
+tags: []
+user_id: sdas
