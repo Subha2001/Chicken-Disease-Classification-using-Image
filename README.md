@@ -40,12 +40,12 @@ pip install -r requirements.txt
 
 ```bash
 # Finally run the following command
-python app.py
+streamlit run app.py
 ```
 
 Now,
 ```bash
-open up you local host and port
+open up your browser at http://localhost:8501
 ```
 
 
